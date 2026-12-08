@@ -12,7 +12,10 @@ interface ApiResponse<T> {
 }
 
 const app = new Elysia()
-    .use(cors())
+    .use(cors({
+        origin: [process.env.FRONTEND_URL || "http://localhost:5173"],
+        credentials: true
+    }))
     .use(
         jwt({
             name: "jwt",
