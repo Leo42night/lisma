@@ -1,13 +1,13 @@
 {
   "name": "lisma",
   "private": true,
-  "workspaces": [
-    "frontend",
-    "backend",
-    "shared"
-  ],
   "scripts": {
     "dev": "bun run --filter '*' dev",
     "devh": "bun run --filter '*' devh"
-  }
+  },
+  "workspaces": [
+    "fe",
+    "be",
+    "shared"
+  ]
 }

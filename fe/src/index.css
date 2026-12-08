@@ -1,0 +1,369 @@
+@import "tailwindcss";
+/* =========================================================
+   THEME TOKENS
+   ========================================================= */
+
+@theme {
+  /* -------------------------------------------------------
+     Font
+     ------------------------------------------------------- */
+
+  --font-sans: "Montserrat", sans-serif;
+  --font-display: "Montserrat", sans-serif;
+
+
+  /* -------------------------------------------------------
+     LISMA Brand Colors
+     ------------------------------------------------------- */
+
+  --color-lisma-navy: #0B2A66;
+  --color-lisma-blue: #0264D9;
+  --color-lisma-blue-dark: #0243CE;
+  --color-lisma-yellow: #FBEE31;
+  --color-lisma-red: #E0142F;
+  --color-lisma-cyan: #4BC6FB;
+  --color-lisma-white: #FFFFFF;
+
+
+  /* -------------------------------------------------------
+     Typography Tracking
+     ------------------------------------------------------- */
+
+  --tracking-lisma: -0.035em;
+  --tracking-lisma-tight: -0.05em;
+  --tracking-lisma-wide: 0.08em;
+}
+
+
+/* =========================================================
+   LIGHT THEME
+   ========================================================= */
+
+:root {
+  /* Background */
+  --background: #FFFFFF;
+  --foreground: #0B2A66;
+
+  /* Primary */
+  --primary: #0264D9;
+  --primary-foreground: #FFFFFF;
+
+  /* Secondary */
+  --secondary: #0243CE;
+  --secondary-foreground: #FFFFFF;
+
+  /* Accent */
+  --accent: #FBEE31;
+  --accent-foreground: #0B2A66;
+
+  /* Destructive */
+  --destructive: #E0142F;
+  --destructive-foreground: #FFFFFF;
+
+  /* Muted */
+  --muted: #F1F5F9;
+  --muted-foreground: #64748B;
+
+  /* Border / Input */
+  --border: #DCE6F2;
+  --input: #DCE6F2;
+  --ring: #0264D9;
+
+  /* Cards */
+  --card: #FFFFFF;
+  --card-foreground: #0B2A66;
+
+  /* Popover */
+  --popover: #FFFFFF;
+  --popover-foreground: #0B2A66;
+}
+
+
+/* =========================================================
+   DARK THEME
+   ========================================================= */
+/* Beritahu Tailwind v4 untuk mengaktifkan mode gelap HANYA jika ada kelas .dark di parent */
+@custom-variant dark (&:where(.dark, .dark *));
+
+.dark {
+  /* Background — abu-abu gelap netral ala VS Dark */
+  --background: #1E1E1E;
+  --foreground: #D4D4D4;
+
+  /* Primary — biru langit yang diredam */
+  --primary: #5AA9D6;
+  --primary-foreground: #1E1E1E;
+
+  /* Secondary — biru VS Code */
+  --secondary: #264F78;
+  --secondary-foreground: #E6E6E6;
+
+  /* Accent — kuning diredam (tidak neon) */
+  --accent: #D7BA7D;
+  --accent-foreground: #1E1E1E;
+
+  /* Destructive — merah lembut */
+  --destructive: #C74E4E;
+  --destructive-foreground: #F5F5F5;
+
+  /* Muted */
+  --muted: #2D2D30;
+  --muted-foreground: #9DA0A6;
+
+  /* Border / Input */
+  --border: #3C3C3C;
+  --input: #3C3C3C;
+  --ring: #5AA9D6;
+
+  /* Cards */
+  --card: #252526;
+  --card-foreground: #D4D4D4;
+
+  /* Popover */
+  --popover: #252526;
+  --popover-foreground: #D4D4D4;
+
+  /* Supaya date picker, scrollbar, dll. ikut gelap */
+  color-scheme: dark;
+}
+
+/* =========================================================
+   MAP CSS VARIABLES → TAILWIND UTILITIES
+   ========================================================= */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+}
+
+
+/* =========================================================
+   BASE
+   ========================================================= */
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: "Montserrat", sans-serif;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Montserrat", sans-serif;
+  }
+}
+
+@layer components {
+  /* =========================================================
+   TEXT RICH EDITOR 
+  ========================================================= */
+  .rich-editor .ProseMirror p {
+    margin: 0 0 0.5rem;
+  }
+
+  .rich-editor .ProseMirror ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+    margin: 0 0 0.5rem;
+  }
+
+  .rich-editor .ProseMirror ol {
+    list-style: decimal;
+    padding-left: 1.5rem;
+    margin: 0 0 0.5rem;
+  }
+
+  .rich-editor .ProseMirror li > p {
+    margin: 0;
+  }
+
+  .rich-editor .ProseMirror a {
+    color: var(--primary);
+    text-decoration: underline;
+    cursor: text; /* klik biasa = edit teks, Ctrl+klik = buka link */
+  }
+
+  /* Placeholder (Placeholder extension tidak punya style bawaan) */
+  .rich-editor .ProseMirror p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    color: var(--muted-foreground);
+    pointer-events: none;
+  }
+
+  /* ---------- Form artikel ---------- */
+  .field {
+    @apply w-full rounded-lg border-2 border-foreground bg-background p-2 text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none;
+  }
+
+  .field-label {
+    @apply flex min-w-0 flex-col gap-1 text-xs font-bold uppercase text-muted-foreground;
+  }
+
+  /* cegah input date meluber di layar sempit */
+  input[type="date"].field {
+    @apply min-w-0 appearance-none;
+    min-height: 2.75rem;
+  }
+
+  .block-card {
+    @apply rounded-lg border-2 border-foreground bg-muted p-3;
+  }
+
+  .block-badge {
+    @apply rounded bg-foreground px-2 py-1 text-xs font-bold uppercase text-background;
+  }
+
+  .btn-outline {
+    @apply rounded-lg border-2 border-foreground bg-background px-3 py-1 text-sm font-bold text-foreground transition-colors hover:bg-muted;
+  }
+
+  .btn-solid {
+    @apply rounded-lg border-2 border-foreground bg-foreground px-6 py-2 font-bold text-background transition-colors hover:bg-background hover:text-foreground disabled:opacity-50;
+  }
+
+  .icon-btn {
+    @apply px-1 font-bold text-foreground hover:text-primary;
+  }
+
+
+  /* =========================================================
+   ARTICLE LIST
+  ========================================================= */
+  .article-item {
+    @apply flex flex-col gap-4 sm:flex-row sm:gap-8;
+  }
+
+  .article-thumb {
+    @apply block w-full shrink-0 overflow-hidden rounded-2xl bg-muted sm:w-72 md:w-[22rem];
+    aspect-ratio: 16 / 9;
+  }
+
+  .article-thumb img {
+    @apply h-full w-full object-cover transition-transform duration-300;
+  }
+
+  .article-thumb:hover img {
+    @apply scale-105;
+  }
+
+  .article-body {
+    @apply flex min-w-0 flex-1 flex-col justify-center;
+  }
+
+  .article-category {
+    @apply mb-2 text-xs font-bold uppercase tracking-lisma-wide text-primary;
+  }
+
+  .article-title {
+    @apply text-2xl font-bold leading-tight text-foreground transition-colors md:text-3xl;
+    letter-spacing: var(--tracking-lisma);
+  }
+
+  .article-body a:hover .article-title {
+    @apply text-primary;
+  }
+
+  .article-summary {
+    @apply mt-3 text-base leading-relaxed text-muted-foreground;
+  }
+
+  .article-meta {
+    @apply mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium uppercase text-muted-foreground;
+  }
+
+  .article-meta span {
+    @apply inline-flex items-center gap-2;
+  }
+
+  .article-actions {
+    @apply mt-4 flex items-center gap-4 text-sm font-bold;
+  }
+
+    /* ---------- Filter ---------- */
+  .filter-bar {
+    @apply mb-10 space-y-5;
+  }
+
+  .filter-chips {
+    @apply flex flex-wrap gap-2;
+  }
+
+  .filter-chip {
+    @apply rounded-full border-2 border-border px-4 py-1.5 text-sm font-bold text-foreground transition-colors hover:border-primary;
+  }
+
+  .filter-chip[aria-pressed="true"] {
+    @apply border-primary bg-primary text-primary-foreground;
+  }
+
+  .filter-row {
+    @apply flex flex-wrap items-end gap-4;
+  }
+
+  .filter-field {
+    @apply flex flex-col gap-1 text-xs font-bold uppercase text-muted-foreground;
+  }
+
+  .filter-input {
+    @apply rounded-lg border-2 border-border bg-background px-3 py-2 text-sm font-medium normal-case text-foreground focus:border-ring focus:outline-none;
+  }
+
+  .filter-reset {
+    @apply px-2 py-2 text-sm font-bold text-destructive underline;
+  }
+
+  /* ---------- Pagination ---------- */
+  .pagination {
+    @apply mt-14 flex flex-wrap items-center justify-center gap-2;
+  }
+
+  .page-btn {
+    @apply min-w-10 rounded-lg border-2 border-border px-3 py-2 text-sm font-bold text-foreground transition-colors hover:border-primary disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-border;
+  }
+
+  .page-btn[aria-current="page"] {
+    @apply border-primary bg-primary text-primary-foreground;
+  }
+
+  .page-gap {
+    @apply px-1 text-muted-foreground;
+  }
+}

@@ -1,0 +1,117 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+  engineType = "client"
+  runtime = "bun"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Generation {
+  id    Int     @id @default(autoincrement())
+  tahun Int     @unique // 2022 (tahun aktif)
+  angkatan String // nama angkatan (aktif di tahun tersebut)
+  kabinet String  // nama kabinet pengurus yang aktif tahun ini
+
+  user User[]
+
+  @@map("generations")
+}
+
+// berdasarkan relasi UsersOnRoles, ada beberapa role yang dapat dimiliki:
+// Hak akses web ("Admin"), Status ("Pengurus"), Divisi ("Kominfo", "Bendahara"), Jabatan ("Ketua", "Anggota"), Tugas Khusus ("juru kunci sekre")
+model Role {
+  id    Int     @id @default(autoincrement())
+  name  String  @unique
+
+  users UsersOnRoles[]
+
+  @@map("roles")
+}
+
+// data name & image mengikuti akun google
+model User {
+  id           Int      @id @default(autoincrement())
+  // Generation relatif, asumsi bukan mahasiswa (dosen)
+  generationId Int?     @map("generation_id")
+  name         String
+  email        String   @unique   // diisi email untan 
+  image        String?  // Bisa kosong dulu
+  desc         String?  // bisa quote atau keterangan
+  sosmed       Json?    // contoh (ig=instagram,fb=facebook): [{type:'ig',id:'lisma_untan'},{type:'fb',id:'pp_lisma'}]
+
+  roles        UsersOnRoles[] // Admin, pengurus, ketua
+  article      Article[]      // Author tertentu
+  generation   Generation?    @relation(fields: [generationId], references: [id])
+
+  @@map("users")
+}
+
+model UsersOnRoles {
+  roleId Int
+  userId Int
+  role Role @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, userId])
+  @@map("users_on_roles")
+}
+
+model Author {
+  id    Int     @id @default(autoincrement())
+  name  String  @unique
+
+  article Article[]
+
+  @@map("authors")
+}
+
+model Category {
+  id    Int     @id @default(autoincrement())
+  name  String  @unique
+
+  article Article[]
+
+  @@map("categories")
+}
+
+// konten disimpan sebagai string JSON berisi array ContentBlock
+// (lihat src/types.ts untuk bentuk tiap elemen: paragraf, subheading,
+// gambar, kutipan, eventData)
+model Article {
+  id         Int      @id @default(autoincrement())
+  userId     Int      @map("user_id")
+  authorId   Int?     @map("author_id") // null=using user
+  categoryId Int?     @map("category_id") // null=umum
+  slug       String   @unique
+  judul      String
+  ringkasan  String
+  image      String   // Cover
+  imgCaption String?  // (bisa sc atau keterangan) caption gambar tidak wajib
+  tanggal    DateTime
+  waktuBaca  Int
+  konten     Json     // parse dan read di handle prisma
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user       User      @relation(fields: [userId], references: [id])
+  author     Author?   @relation(fields: [authorId], references: [id])
+  category   Category? @relation(fields: [categoryId], references: [id])
+
+  @@map("articles")
+}
+
+// Kelola barang di sekre
+model Item {
+  id        Int      @id @default(autoincrement())
+  name      String
+  category  String?
+  image     String?  // placeholder di frontend 
+  qty       Int      @default(1)
+  satuan    String?  // null=pcs, lembar, rim
+
+  @@index([category])
+  @@map("items")
+}
