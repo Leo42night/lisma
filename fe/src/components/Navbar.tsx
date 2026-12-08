@@ -6,11 +6,11 @@ import { useUiStore } from "../stores/ui";
 import { useAuthStore } from "../stores/authStore";
 
 const NAV_LINKS = [
-    { to: "/about", label: "Tentang", exact: false },
-    { to: "/paper", label: "Paper", exact: false },
-    { to: "/berita", label: "Berita", exact: false },
-    { to: "/kalender", label: "Kalender", exact: false },
-    { to: "/dokumentasi", label: "Dokumentasi", exact: false },
+    { to: "/about", label: "Tentang", exact: false, isAnchor: false },
+    { to: "/paper", label: "Paper", exact: false, isAnchor: false },
+    { to: "/berita", label: "Berita", exact: false, isAnchor: false },
+    { to: "/kalender", label: "Kalender", exact: false, isAnchor: false },
+    { to: "/dokumentasi", label: "Dokumentasi", exact: false, isAnchor: false },
     { to: "/item", label: "Item", exact: false },
 ];
 
