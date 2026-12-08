@@ -7,6 +7,9 @@ Stack:
 Auto Deployment Github > Vercel:
 - Auto deploy 
 
+## Turso Deploy
+- 
+
 ## Cerita
 komponen: judul, meta: (penulis, tanggal, kategori) gambar, content 
 

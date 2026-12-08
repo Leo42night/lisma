@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "bun run --watch src/index.ts",
-    "build": "bunx prisma generate && tsdown",
+    "build": "bunx prisma generate",
     "postinstall": "bunx prisma generate",
     "start": "bun run src/index.ts",
     "prisma:generate": "prisma generate",
@@ -25,7 +25,6 @@
     "elysia": "^1.4.28"
   },
   "devDependencies": {
-    "prisma": "^7.8.0",
-    "tsdown": "^0.23.0"
+    "prisma": "^7.8.0"
   }
 }
