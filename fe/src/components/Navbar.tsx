@@ -6,7 +6,7 @@ import { useUiStore } from "../stores/ui";
 import { useAuthStore } from "../stores/authStore";
 
 const NAV_LINKS = [
-    { to: "/about", label: "Tentang", exact: false, isAnchor: true },
+    { to: "/about", label: "Tentang", exact: false },
     { to: "/paper", label: "Paper", exact: false },
     { to: "/berita", label: "Berita", exact: false },
     { to: "/kalender", label: "Kalender", exact: false },

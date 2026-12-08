@@ -1,6 +1,10 @@
 {
     "routes": [
         {
+            "source": "/(.*)",
+            "destination": "/index.html"
+        },
+        {
             "handle": "filesystem"
         },
         {
