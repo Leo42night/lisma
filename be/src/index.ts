@@ -1,6 +1,7 @@
 import { Elysia, t } from "elysia";
 import jwt from "@elysiajs/jwt";
 import { cors } from "@elysiajs/cors";
+import { cookie } from "@elysiajs/cookie";
 import { articleRoutes } from "./routes/articles";
 import { prisma } from "../prisma/db"; // turso LibSQL.
 import { aboutRoutes } from "./routes/about";
@@ -12,6 +13,7 @@ interface ApiResponse<T> {
 }
 
 const app = new Elysia()
+    .use(cookie()) // agar token valid
     .use(cors({
         origin: [process.env.FRONTEND_URL || "http://localhost:5173"],
         credentials: true
