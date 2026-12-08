@@ -2,7 +2,7 @@ import { Elysia, t } from "elysia";
 import jwt from "@elysiajs/jwt";
 import { cors } from "@elysiajs/cors";
 import { articleRoutes } from "./routes/articles";
-import { prisma } from "../prisma/db"; // turso LibSQL
+import { prisma } from "../prisma/db"; // turso LibSQL.
 import { aboutRoutes } from "./routes/about";
 import { itemRoutes } from "./routes/items";
 

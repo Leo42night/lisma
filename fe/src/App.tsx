@@ -1,5 +1,4 @@
 import { Routes, Route, Link } from 'react-router-dom';
-// Internal
 import Home from './pages/Home';
 import Paper from './pages/Paper';
 import Kalender from './pages/Kalender';
@@ -16,7 +15,7 @@ export default function App() {
     return (
         <Routes>
 
-            {/* PUBLIC Route */}
+            {/* PUBLIC Routes */}
             <Route element={<PublicLayout />}>
                 <Route path="/" element={<Home />} />
                 <Route path="/about" element={<AboutPage />} />
