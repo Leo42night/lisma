@@ -7,7 +7,7 @@ export default function ProtectedRoute() {
     const user = useAuthStore((s) => s.user);
     const { login, loading, error } = useAuthGoogle();
 
-    if (!user) {
+    if (!user || !user.isAdmin) {
         return (
             <div className="min-h-screen flex items-center justify-center bg-background text-foreground p-4">
                 <div className="w-full max-w-md bg-card border border-border rounded-2xl shadow-xl p-8 space-y-6 transition-all duration-300">
