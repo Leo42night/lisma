@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "bun run --watch src/index.ts",
-    "build": "bunx prisma generate",
+    "build": "bunx prisma generate && bun build ./src/index.ts --outdir ./dist --target bun",
     "postinstall": "bunx prisma generate",
     "start": "bun run src/index.ts",
     "prisma:generate": "prisma generate",
