@@ -419,10 +419,10 @@ export default function GoogleCalendarEvents() {
         const fetchEventsForMonth = async () => {
             setLoading(true);
             setError(null);
+            if (!calendarId) return;
 
             const timeMin = new Date(viewedMonth.getFullYear(), viewedMonth.getMonth(), 1).toISOString();
             const timeMax = new Date(viewedMonth.getFullYear(), viewedMonth.getMonth() + 1, 0, 23, 59, 59).toISOString();
-
             const url = `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(
                 calendarId
             )}/events?key=${apiKey}&timeMin=${timeMin}&timeMax=${timeMax}&singleEvents=true&orderBy=startTime`;

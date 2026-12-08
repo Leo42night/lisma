@@ -131,9 +131,9 @@ export default function ArticleList() {
         updateParams({ q: searchInput.trim() || null });
     };
 
-    const handleDelete = async (id: number) => {
+    const handleDelete = async (slug: string) => {
         if (!confirm("Hapus artikel ini?")) return;
-        await deleteArticle(id);
+        await deleteArticle(slug);
         setReloadKey((k) => k + 1);
     };
 
@@ -376,7 +376,7 @@ export default function ArticleList() {
                                                 Edit
                                             </Link>
                                             <button
-                                                onClick={() => handleDelete(a.id)}
+                                                onClick={() => handleDelete(a.slug)}
                                                 className="text-destructive underline"
                                             >
                                                 Hapus
